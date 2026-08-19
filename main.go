@@ -10,14 +10,14 @@ func swap(a, b *int) {
 	*a, *b = *b, *a
 }
 
-// function untuk tambahkan item baru ke dalam slice
+// function ini nambah item baru ke dalam slice
 // harus pakai pointer karena append() kadang bikin slice baru
 // jadi kalo ga pakai pointer, slice aslinya ga ikut berubah
 func updateSlice(s *[]string, newItem string) {
 	*s = append(*s, newItem)
 }
 
-// function ini terima fotokopian nilainya
+// function ini terima FOTOKOPI nilainya
 // jadi mau diubah apapun di dalam sini, yang asli tetap aman
 func ubahNilai(x int) {
 	x = 999
@@ -29,8 +29,38 @@ func ubahLewatPointer(x *int) {
 	*x = 999
 }
 
+// STRUCT STUDENT 
+// di Go ga ada class, tapi pakai struct
+
+type Student struct {
+	ID       int     // nomor unik mahasiswa
+	Name     string  // nama mahasiswa
+	Grade    float64 // nilai mahasiswa
+	IsActive bool    // statusnya aktif atau engga
+}
+
+// GetInfo — nampilin info lengkap student dalam satu baris
+func (s Student) GetInfo() string {
+	return fmt.Sprintf("ID: %d | Nama: %s | Nilai: %.2f | Aktif: %v", s.ID, s.Name, s.Grade, s.IsActive)
+}
+
+// UpdateGrade — ganti nilai student
+func (s *Student) UpdateGrade(grade float64) {
+	s.Grade = grade
+}
+
+// Activate — aktifkan student
+func (s *Student) Activate() {
+	s.IsActive = true
+}
+
+// Deactivate — nonaktifkan student
+func (s *Student) Deactivate() {
+	s.IsActive = false
+}
+
 func main() {
-	// BAGIAN 1: variabel — tipe data dasar
+	// BAGIAN 1: Kenalan sama variabel di Go
 
 	// cara pertama: tulis lengkap tipenya
 	var nama string = "Glennovian"
@@ -48,7 +78,7 @@ func main() {
 	fmt.Println("Aktif   :", aktif)
 	fmt.Println("Hobi    :", hobi)
 
-	// BAGIAN 2: Map — 
+	// BAGIAN 2: Map — kayak kamus, ada kata & artinya
 
 	// bikin map kosong: kuncinya string (nama), isinya int (nilai)
 	nilaiMahasiswa := make(map[string]int)
@@ -115,4 +145,33 @@ func main() {
 
 	ubahLewatPointer(&angka) // kirim alamat, yang asli keubah
 	fmt.Println("Setelah ubahLewatPointer (alamat):", angka, "-> berubah!")
+
+	// BAGIAN 4: Struct Student — bikin dan pakai "cetakan" data
+
+	fmt.Println("\n=== STRUCT STUDENT ===")
+
+	// bikin student baru dari struct, kayak isi formulir
+	student1 := Student{
+		ID:   1,
+		Name: "Glennovian",
+	}
+	// Grade dan IsActive ga diisi, otomatis jadi 0 dan false (zero value)
+
+	fmt.Println("Baru dibuat:", student1.GetInfo())
+
+	// aktifkan student pakai method Activate
+	student1.Activate()
+	fmt.Println("Setelah Activate:", student1.GetInfo())
+
+	// update nilai pakai method UpdateGrade
+	student1.UpdateGrade(92.5)
+	fmt.Println("Setelah UpdateGrade:", student1.GetInfo())
+
+	// nonaktifkan student
+	student1.Deactivate()
+	fmt.Println("Setelah Deactivate:", student1.GetInfo())
+
+	// bikin student kedua buat buktiin mereka independent
+	student2 := Student{ID: 2, Name: "Budi", Grade: 80.0, IsActive: true}
+	fmt.Println("\nStudent 2:", student2.GetInfo())
 }
